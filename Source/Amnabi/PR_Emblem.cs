@@ -10,7 +10,7 @@ public class PR_Emblem : PatternRecursive
 
     public static readonly string EMBLEMOVERMUST = "EmblemOverMust";
 
-    public static readonly string EMBLEMDONE = "EmblemDone";
+    private static readonly string EMBLEMDONE = "EmblemDone";
 
     public bool recurseLayer = false;
 

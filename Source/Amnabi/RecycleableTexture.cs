@@ -29,7 +29,7 @@ public class RecycleableTexture
             return new RecycleableTexture();
         }
 
-        var result = recyclableStatic[recyclableStatic.Count - 1];
+        var result = recyclableStatic[^1];
         recyclableStatic.RemoveAt(recyclableStatic.Count - 1);
         return result;
     }

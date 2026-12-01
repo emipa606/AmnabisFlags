@@ -23,7 +23,7 @@ public class Dialog_AssignPurposeToFlag : Window
         absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new Vector2(620f, 500f);
+    public override Vector2 InitialSize => new(620f, 500f);
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -53,13 +53,6 @@ public class Dialog_AssignPurposeToFlag : Window
                 }
 
                 curY += EntryHeight;
-            }
-            else
-            {
-                var rect2 = new Rect(-100f, -100f, 0f, 0f);
-                if (!Widgets.ButtonText(rect2, "DEBUGTEXTBOXSYNC", true, false))
-                {
-                }
             }
 
             Widgets.ListSeparator(ref curY, viewRect.width, "Amnabi.Faction".Translate());

@@ -4,10 +4,10 @@ using Verse;
 
 namespace Amnabi;
 
-public class Dialog_URLInput : Window
+public sealed class Dialog_URLInput : Window
 {
-    public readonly CompFlag thisCompFlag;
-    protected string curName;
+    private readonly CompFlag thisCompFlag;
+    private string curName;
 
     private bool focusedRenameField;
 
@@ -25,14 +25,14 @@ public class Dialog_URLInput : Window
 
     private bool AcceptsInput => startAcceptingInputAtFrame <= Time.frameCount;
 
-    public override Vector2 InitialSize => new Vector2(600f, 175f);
+    public override Vector2 InitialSize => new(600f, 175f);
 
     public void WasOpenedByHotkey()
     {
         startAcceptingInputAtFrame = Time.frameCount + 1;
     }
 
-    protected virtual AcceptanceReport NameIsValid(string name)
+    private static AcceptanceReport NameIsValid(string name)
     {
         return name.Length != 0;
     }
@@ -85,10 +85,7 @@ public class Dialog_URLInput : Window
             return;
         }
 
-        if (thisCompFlag.flag == null)
-        {
-            thisCompFlag.flag = FlagsCore.CreateFlag(thisCompFlag.flagID);
-        }
+        thisCompFlag.flag ??= FlagsCore.CreateFlag(thisCompFlag.flagID);
 
         if (thisCompFlag.flag.patternStack.Count > thisCompFlag.flag.patternMax)
         {

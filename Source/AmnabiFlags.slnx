@@ -3,4 +3,28 @@
     <BuildType Name="Release" />
   </Configurations>
   <Project Path="Amnabi/AmnabiFlags.csproj" />
+  <Folder Name="/.github/">
+    <File Path="../.github/copilot-instructions.md" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/ApparelDefs/">
+    <File Path="../1.7/Defs/ApparelDefs/ApparelBannerBelt.xml" />
+  </Folder>
+  <Folder Name="/XML/Languages/English/Keyed/">
+    <File Path="../Languages/English/Keyed/FlagKeys_EN.xml" />
+  </Folder>
+  <Folder Name="/XML/Patches/">
+    <File Path="../Patches/FactionFlagPatchExample.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/RuleDefs/">
+    <File Path="../1.7/Defs/RuleDefs/Rules_Flags.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/BuildingDefs/">
+    <File Path="../1.7/Defs/BuildingDefs/ThingDefs_Buildings.xml" />
+  </Folder>
+  <Folder Name="/XML/1.7/Defs/FlagPatternDefs/">
+    <File Path="../1.7/Defs/FlagPatternDefs/FlagPatterns.xml" />
+  </Folder>
+  <Folder Name="/XML/About/">
+    <File Path="../About/about.xml" />
+  </Folder>
 </Solution>

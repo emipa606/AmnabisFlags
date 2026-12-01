@@ -7,7 +7,7 @@ namespace Amnabi;
 
 public class FlagPattern(FlagPatternDef fDef) : IExposable
 {
-    public static readonly Dictionary<string, Texture2D> stringTexture2D = new Dictionary<string, Texture2D>();
+    private static readonly Dictionary<string, Texture2D> stringTexture2D = new();
 
     public float alpha = 1f;
 
@@ -63,7 +63,7 @@ public class FlagPattern(FlagPatternDef fDef) : IExposable
         customURL = f.customURL;
     }
 
-    public static Texture2D customURLLoad(string str)
+    private static Texture2D customURLLoad(string str)
     {
         if (stringTexture2D.TryGetValue(str, out var load))
         {

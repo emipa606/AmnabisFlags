@@ -7,7 +7,7 @@ namespace Amnabi;
 [StaticConstructorOnStartup]
 public static class AmnabiFlagTextures
 {
-    public static readonly Dictionary<FlagShape, Material> materialParts = new Dictionary<FlagShape, Material>();
+    public static readonly Dictionary<FlagShape, Material> materialParts = new();
 
     public static readonly Texture2D Nepal =
         FlagsCore.CreateTextureFromBase(ContentFinder<Texture2D>.Get("FlagShape/Nepal"));

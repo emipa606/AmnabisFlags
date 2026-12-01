@@ -21,9 +21,9 @@ public static class FlagsCore
 
     public static List<Flag> presets = [];
 
-    public static readonly string PrefFilePath = Path.Combine(GenFilePaths.ConfigFolderPath, "AmnabisFlags.xml");
+    private static readonly string PrefFilePath = Path.Combine(GenFilePaths.ConfigFolderPath, "AmnabisFlags.xml");
 
-    public static bool loaded;
+    private static bool loaded;
 
     public static readonly float GLOBALFLAGWIDTH = 384f;
 
@@ -115,7 +115,7 @@ public static class FlagsCore
         }
     }
 
-    public static int FtoI(float a, float r, float g, float b)
+    private static int FtoI(float a, float r, float g, float b)
     {
         return ARGB((int)(a * 255f), (int)(r * 255f), (int)(g * 255f), (int)(b * 255f));
     }
@@ -125,42 +125,42 @@ public static class FlagsCore
         return new Color(R(c) / 255f, G(c) / 255f, B(c) / 255f, A(c) / 255f);
     }
 
-    public static int A(int c)
+    private static int A(int c)
     {
         return (c >> 24) & 0xFF;
     }
 
-    public static int R(int c)
+    private static int R(int c)
     {
         return (c >> 16) & 0xFF;
     }
 
-    public static int G(int c)
+    private static int G(int c)
     {
         return (c >> 8) & 0xFF;
     }
 
-    public static int B(int c)
+    private static int B(int c)
     {
         return c & 0xFF;
     }
 
-    public static double D2(double c)
+    private static double D2(double c)
     {
         return c * c;
     }
 
-    public static double Dsqr(double c)
+    private static double Dsqr(double c)
     {
         return Math.Sqrt(c);
     }
 
-    public static int ARGB(int a, int r, int g, int b)
+    private static int ARGB(int a, int r, int g, int b)
     {
         return (a << 24) | (r << 16) | (g << 8) | b;
     }
 
-    public static int addColours(int oC, int nC, double mult)
+    private static int addColours(int oC, int nC, double mult)
     {
         var num = A(nC);
         if (num == 0)

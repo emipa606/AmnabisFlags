@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Reflection;
 using HarmonyLib;
 using RimWorld;
 using RimWorld.BaseGen;
@@ -17,7 +18,7 @@ public static class HarmonyFlags
 
     public static readonly Dictionary<FactionDef, List<FlagPatternDef>> PrefabricatedFlagDefSort;
 
-    public static readonly List<WorldObject> TemporaryWorldObjects;
+    private static readonly List<WorldObject> TemporaryWorldObjects;
 
     static HarmonyFlags()
     {
@@ -72,7 +73,7 @@ public static class HarmonyFlags
         }
 
         var harmony = new Harmony("Amnabi.Flags");
-        harmony.PatchAll();
+        harmony.PatchAll(Assembly.GetExecutingAssembly());
         harmony.Patch(AccessTools.Method(typeof(ExpandableWorldObjectsUtility), "ExpandableWorldObjectsOnGUI"),
             null, new HarmonyMethod(typeof(HarmonyFlags), "ExpandableWorldObjectsOnGUI"));
         harmony.Patch(AccessTools.Method(typeof(SymbolResolver_Settlement), "Resolve"), null,
@@ -81,7 +82,7 @@ public static class HarmonyFlags
             new HarmonyMethod(typeof(HarmonyFlags), "WearPostPatch"));
     }
 
-    public static void ensureFlagTextureLoadedInCurrentThread()
+    private static void ensureFlagTextureLoadedInCurrentThread()
     {
         foreach (var allDef in DefDatabase<FlagPatternDef>.AllDefs)
         {
@@ -152,7 +153,7 @@ public static class HarmonyFlags
                     continue;
                 }
 
-                int num;
+                var num = 0;
                 if (!tempObject.HiddenBehindTerrainNow())
                 {
                     settlement = tempObject as Settlement;
@@ -162,12 +163,9 @@ public static class HarmonyFlags
                               WC_Flag.settlementFlagGen(settlement) != null
                             ? 1
                             : 0;
-                        goto IL_00c7;
                     }
                 }
 
-                num = 0;
-                IL_00c7:
                 if (num == 0)
                 {
                     continue;
@@ -190,7 +188,7 @@ public static class HarmonyFlags
                         tempObject.ExpandingIconRotation);
                 }
                 else if (FlagSettings.displayFactionFlagIfNoSettlementFlagExists &&
-                         FlagsCore.GetFlagFaction(settlement.Faction) != null)
+                         FlagsCore.GetFlagFaction(settlement?.Faction) != null)
                 {
                     var rect2 = ExpandableWorldObjectsUtility.ExpandedIconScreenRect(tempObject);
                     rect2.xMin -= rect2.height / 4f;
@@ -203,7 +201,7 @@ public static class HarmonyFlags
                     }
 
                     Widgets.DrawTextureRotated(rect2,
-                        FlagsCore.GetFlagFaction(settlement.Faction).getCompiledFlagTexture(),
+                        FlagsCore.GetFlagFaction(settlement?.Faction).getCompiledFlagTexture(),
                         tempObject.ExpandingIconRotation);
                 }
             }

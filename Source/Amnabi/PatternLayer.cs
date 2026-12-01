@@ -8,21 +8,21 @@ public class PatternLayer
 {
     private readonly List<PatternLayer> child = [];
 
-    public readonly List<FlagPattern> postFlagPatterns = [];
+    private readonly List<FlagPattern> postFlagPatterns = [];
 
-    public readonly List<FlagPattern> preFlagPatterns = [];
+    private readonly List<FlagPattern> preFlagPatterns = [];
 
-    public readonly Dictionary<string, int> tagOccupationNum = new Dictionary<string, int>();
+    private readonly Dictionary<string, int> tagOccupationNum = new();
 
-    public readonly Dictionary<string, int> tagOccupationNumTop = new Dictionary<string, int>();
+    private readonly Dictionary<string, int> tagOccupationNumTop = new();
     public PatternRecursive assigner;
 
-    public Color currentBackgroundColor = new Color(0f, 0f, 0f, 0f);
+    public Color currentBackgroundColor = new(0f, 0f, 0f, 0f);
 
-    public Color currentBackgroundColorN1 = new Color(0f, 0f, 0f, 0f);
+    public Color currentBackgroundColorN1 = new(0f, 0f, 0f, 0f);
     public Rect innerrect;
 
-    public PatternLayer parent;
+    private PatternLayer parent;
 
     public float wRatio()
     {
@@ -123,7 +123,7 @@ public class PatternLayer
         compilePart(fp, false);
     }
 
-    public void compilePart(List<FlagPattern> fp, bool pre = true)
+    private void compilePart(List<FlagPattern> fp, bool pre = true)
     {
         if (pre)
         {
@@ -149,7 +149,7 @@ public class PatternLayer
         return parent?.tagT(str) ?? tagOccupationNumTop.GetValueOrDefault(str, 0);
     }
 
-    public void tagT(string str, int i)
+    private void tagT(string str, int i)
     {
         if (parent != null)
         {
@@ -157,10 +157,7 @@ public class PatternLayer
             return;
         }
 
-        if (tagOccupationNumTop.ContainsKey(str))
-        {
-            tagOccupationNumTop.Remove(str);
-        }
+        tagOccupationNumTop.Remove(str);
 
         tagOccupationNumTop.Add(str, i);
     }
@@ -186,7 +183,7 @@ public class PatternLayer
         return tagOccupationNum.GetValueOrDefault(str, 0);
     }
 
-    public void tag(string str, int i)
+    private void tag(string str, int i)
     {
         var num = 0;
         if (tagOccupationNum.ContainsKey(str))

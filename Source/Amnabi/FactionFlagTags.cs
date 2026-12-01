@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -6,16 +7,16 @@ using Verse;
 
 namespace Amnabi;
 
-public class FactionFlagTags : IExposable
+public sealed class FactionFlagTags : IExposable
 {
-    public static readonly Dictionary<string, ThemeTag> stringToTheme;
+    private static readonly Dictionary<string, ThemeTag> stringToTheme;
 
-    public static readonly List<string> uehf8742;
+    private static readonly List<string> uehf8742;
 
-    public readonly Dictionary<string, ListColor> colorThemes = new Dictionary<string, ListColor>();
+    private readonly Dictionary<string, ListColor> colorThemes = new();
     public Flag nationalFlag;
 
-    public Dictionary<string, double> themeTags = new Dictionary<string, double>();
+    public Dictionary<string, double> themeTags = new();
 
     static FactionFlagTags()
     {
@@ -26,7 +27,7 @@ public class FactionFlagTags : IExposable
         stringToTheme.Add("Global", new Theme_Global());
     }
 
-    public virtual void ExposeData()
+    public void ExposeData()
     {
         Scribe_Collections.Look(ref themeTags, "themeTags", LookMode.Value, LookMode.Value);
     }
@@ -94,7 +95,7 @@ public class FactionFlagTags : IExposable
         var key = themeTags.Count == 0
             ? "Imperial"
             : themeTags.Keys.RandomElementByWeight(x => (float)themeTags[x]);
-        stringToTheme[key].generateColours(this);
+        ThemeTag.generateColours(this);
         var patternLayer = new PatternLayer
         {
             innerrect = new Rect(0f, 0f, 1.5f, 1f)
@@ -127,7 +128,7 @@ public class FactionFlagTags : IExposable
         return settlement;
     }
 
-    public void normalizeTheme()
+    private void normalizeTheme()
     {
         uehf8742.Clear();
         var num = 0.0;

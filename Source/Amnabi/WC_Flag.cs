@@ -8,15 +8,15 @@ namespace Amnabi;
 
 public class WC_Flag : WorldComponent
 {
-    public static readonly List<Flag> PopInvalidBeforeSave = [];
+    private static readonly List<Flag> PopInvalidBeforeSave = [];
 
-    public static readonly List<string> keyIterBeforeSave = [];
+    private static readonly List<string> keyIterBeforeSave = [];
 
-    public static WC_Flag staticVersion;
+    private static WC_Flag staticVersion;
 
     public static Dictionary<string, Flag> flagTempLoader = new();
 
-    public Dictionary<string, FactionFlagTags> allFactionFlagGenerators = new();
+    private Dictionary<string, FactionFlagTags> allFactionFlagGenerators = new();
 
     public WC_Flag(World world)
         : base(world)
@@ -91,16 +91,13 @@ public class WC_Flag : WorldComponent
         }
 
         Scribe_Collections.Look(ref FlagsCore.flagIDToFlag, "FIDTF", LookMode.Value, LookMode.Deep);
-        if (FlagsCore.flagIDToFlag == null)
-        {
-            FlagsCore.flagIDToFlag = new Dictionary<string, Flag>();
-        }
+        FlagsCore.flagIDToFlag ??= new Dictionary<string, Flag>();
 
         PopInvalidBeforeSave.Clear();
         keyIterBeforeSave.Clear();
     }
 
-    public FactionFlagTags factionFlagGen_instance(Faction fac)
+    private FactionFlagTags factionFlagGen_instance(Faction fac)
     {
         var key = fac == null ? "Factionless" : fac.GetUniqueLoadID();
         if (allFactionFlagGenerators.TryGetValue(key, out var instance))
@@ -117,17 +114,17 @@ public class WC_Flag : WorldComponent
         return allFactionFlagGenerators[key];
     }
 
-    public static FactionFlagTags factionFlagGen(Faction fac)
+    private static FactionFlagTags factionFlagGen(Faction fac)
     {
         return staticVersion.factionFlagGen_instance(fac);
     }
 
     public static Flag settlementFlagGen(Settlement stt)
     {
-        return staticVersion.settlementFlagGen_instance(stt);
+        return settlementFlagGen_instance(stt);
     }
 
-    public Flag settlementFlagGen_instance(Settlement stt)
+    private static Flag settlementFlagGen_instance(Settlement stt)
     {
         var settlement = FlagsCore.GetFlagSettlement(stt);
         return settlement ?? factionFlagGen(stt.Faction).initialize(stt);

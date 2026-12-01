@@ -9,13 +9,13 @@ namespace Amnabi;
 
 public class CompFlag : ThingComp, ISettlementAssignableFlag
 {
-    public static readonly Dictionary<BodyTypeDef, OffsetRotation> eastReJigger;
+    private static readonly Dictionary<BodyTypeDef, OffsetRotation> eastReJigger;
 
-    public static readonly Dictionary<BodyTypeDef, OffsetRotation> southReJigger;
+    private static readonly Dictionary<BodyTypeDef, OffsetRotation> southReJigger;
 
-    public static readonly Dictionary<BodyTypeDef, OffsetRotation> northReJigger;
+    private static readonly Dictionary<BodyTypeDef, OffsetRotation> northReJigger;
 
-    public static readonly Dictionary<BodyTypeDef, OffsetRotation> westReJigger;
+    private static readonly Dictionary<BodyTypeDef, OffsetRotation> westReJigger;
 
     public static readonly List<Mesh> a239n7a9;
 
@@ -51,19 +51,19 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
 
     public static Mesh Wall_West;
 
-    public static Vector3 offsetOutlineVector;
+    private static readonly Vector3 offsetOutlineVector;
 
     private float angleSmooth;
 
-    public Graphic_Single cachedGraphicStick;
+    private Graphic_Single cachedGraphicStick;
 
-    public Graphic_Single cachedGraphicTop;
+    private Graphic_Single cachedGraphicTop;
 
     public Flag flag;
 
     public string flagID = "TILEID-1";
 
-    public Flag flagSaveCompatability;
+    private Flag flagSaveCompatability;
 
     static CompFlag()
     {
@@ -107,7 +107,7 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         }
     }
 
-    public CompProperties_Flag Props => (CompProperties_Flag)props;
+    private CompProperties_Flag Props => (CompProperties_Flag)props;
 
     public IEnumerable<object> AssignablePlayerFaction
     {
@@ -200,7 +200,7 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         }
     }
 
-    public static OffsetRotation getOffsetRotation(Pawn p)
+    private static OffsetRotation getOffsetRotation(Pawn p)
     {
         var bodyTypeDef = p.story?.bodyType;
         if (bodyTypeDef == null || !eastReJigger.ContainsKey(bodyTypeDef))
@@ -218,7 +218,7 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         };
     }
 
-    public static float flipYFunc(float Y, bool doit)
+    private static float flipYFunc(float Y, bool doit)
     {
         if (doit)
         {
@@ -293,17 +293,17 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         return mesh;
     }
 
-    public static List<Mesh> YFLIPmeshArrayFor(int mLength)
+    private static List<Mesh> YFLIPmeshArrayFor(int mLength)
     {
         return a239n7a7;
     }
 
-    public static List<Mesh> YFLIPmeshArrayForR(int mLength)
+    private static List<Mesh> YFLIPmeshArrayForR(int mLength)
     {
         return a239n7b7;
     }
 
-    public static List<Mesh> meshArrayFor(int mLength)
+    private static List<Mesh> meshArrayFor(int mLength)
     {
         return a239n7a9;
     }
@@ -313,12 +313,12 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         return a239n7b9;
     }
 
-    public static List<Mesh> outlineMeshArrayFor(int mLength)
+    private static List<Mesh> outlineMeshArrayFor(int mLength)
     {
         return a239n7a8;
     }
 
-    public static List<Mesh> outlineMeshArrayForR(int mLength)
+    private static List<Mesh> outlineMeshArrayForR(int mLength)
     {
         return a239n7b8;
     }
@@ -334,19 +334,16 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
     public void AssignFlagFromWearer()
     {
         var apparel = default(Apparel);
-        int num;
+        var num = 0;
         if (parent != null)
         {
             apparel = parent as Apparel;
             if (apparel != null)
             {
                 num = apparel.Wearer != null ? 1 : 0;
-                goto IL_0024;
             }
         }
 
-        num = 0;
-        IL_0024:
         if (num == 0)
         {
             return;
@@ -900,12 +897,9 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
             (flagID == null || flagID.Equals("TILEID-1") || FlagsCore.GetFlag(flagID) == null))
         {
             Scribe_Deep.Look(ref flagSaveCompatability, "RimFlag_Flag", null);
-            if (flagSaveCompatability != null)
+            if (flagSaveCompatability != null && FlagsCore.GetFlag(flagID) == null)
             {
-                if (FlagsCore.GetFlag(flagID) == null)
-                {
-                    FlagsCore.CreateFlag(flagID).inheritFlag(flagSaveCompatability, true);
-                }
+                FlagsCore.CreateFlag(flagID).inheritFlag(flagSaveCompatability, true);
             }
         }
 
@@ -950,24 +944,18 @@ public class CompFlag : ThingComp, ISettlementAssignableFlag
         flag?.compileFlag();
     }
 
-    public Graphic_Single pawnBackGraphicStick()
+    private Graphic_Single pawnBackGraphicStick()
     {
-        if (cachedGraphicStick == null)
-        {
-            cachedGraphicStick = (Graphic_Single)GraphicDatabase.Get<Graphic_Single>(Props.graphicPathStick,
-                ShaderDatabase.Cutout, Vector2.one, parent.def.GetColorForStuff(parent.Stuff));
-        }
+        cachedGraphicStick ??= (Graphic_Single)GraphicDatabase.Get<Graphic_Single>(Props.graphicPathStick,
+            ShaderDatabase.Cutout, Vector2.one, parent.def.GetColorForStuff(parent.Stuff));
 
         return cachedGraphicStick;
     }
 
-    public Graphic_Single pawnBackGraphicTop()
+    private Graphic_Single pawnBackGraphicTop()
     {
-        if (cachedGraphicTop == null)
-        {
-            cachedGraphicTop = (Graphic_Single)GraphicDatabase.Get<Graphic_Single>(Props.graphicPathTop,
-                ShaderDatabase.Cutout, Vector2.one, parent.def.GetColorForStuff(parent.Stuff));
-        }
+        cachedGraphicTop ??= (Graphic_Single)GraphicDatabase.Get<Graphic_Single>(Props.graphicPathTop,
+            ShaderDatabase.Cutout, Vector2.one, parent.def.GetColorForStuff(parent.Stuff));
 
         return cachedGraphicTop;
     }

@@ -15,7 +15,7 @@ public class FlagSettings : ModSettings
 
     public static bool randomlyGenerateFlagsForAI;
 
-    public static bool renderStatic;
+    private static bool renderStatic;
 
     public static bool renderPlantWave;
 

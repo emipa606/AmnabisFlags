@@ -4,11 +4,11 @@ using Verse;
 
 namespace Amnabi;
 
-public class ListColor : IExposable
+public sealed class ListColor : IExposable
 {
     public List<Color> internalList = [];
 
-    public virtual void ExposeData()
+    public void ExposeData()
     {
         Scribe_Collections.Look(ref internalList, "internalList", LookMode.Value);
     }

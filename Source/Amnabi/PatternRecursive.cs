@@ -19,13 +19,11 @@ public class PatternRecursive
 
     public const string BACKGROUND = "Background";
 
-    public static readonly List<PatternRecursive> allPatterns;
+    private static readonly List<PatternRecursive> allPatterns;
 
-    public static readonly float VHBiasNormal;
+    private static readonly float VHBiasNormal;
 
-    public static readonly float probabilityMultiplier;
-
-    public float baseProbabilityV = 1f;
+    private static readonly float probabilityMultiplier;
 
     static PatternRecursive()
     {
@@ -171,13 +169,13 @@ public class PatternRecursive
         });
     }
 
-    public float baseProbability
+    private float baseProbability
     {
-        get => baseProbabilityV;
-        set => baseProbabilityV = value * probabilityMultiplier;
-    }
+        get;
+        init => field = value * probabilityMultiplier;
+    } = 1f;
 
-    public static void uanis(List<Action> toJJI, Action a)
+    private static void uanis(List<Action> toJJI, Action a)
     {
         if (a != null)
         {

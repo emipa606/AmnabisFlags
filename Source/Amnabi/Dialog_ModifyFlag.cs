@@ -12,29 +12,29 @@ namespace Amnabi;
 public class Dialog_ModifyFlag : Window
 {
     private const float EntryHeight = 35f;
-    public static bool ARM = true;
+    private static readonly bool ARM = true;
 
-    public static Color guiBackground = new Color(7f / 85f, 5f / 51f, 29f / 255f, 1f);
+    private static readonly Color guiBackground = new(7f / 85f, 5f / 51f, 29f / 255f, 1f);
 
-    public static bool cantonized;
+    private static bool cantonized;
 
     public static List<FlagPatternDef> staticFlagPatterns;
 
-    public static Colorbar3 colorbar3 = new Colorbar3();
+    private static readonly Colorbar3 colorbar3 = new();
 
     private readonly CompFlag assignable;
 
-    public int fiddlerIndex;
+    private int fiddlerIndex;
 
     public Vector2 flagDimension;
 
-    public int lastMouseState;
+    private int lastMouseState;
 
-    public float lastMouseX;
+    private float lastMouseX;
 
-    public float lastMouseY;
+    private float lastMouseY;
 
-    public bool needsSave;
+    private bool needsSave;
 
     private Vector2 scrollPosition;
 
@@ -49,7 +49,7 @@ public class Dialog_ModifyFlag : Window
         flagDimension = dimension;
     }
 
-    public override Vector2 InitialSize => new Vector2(620f, 800f);
+    public override Vector2 InitialSize => new(620f, 800f);
 
     public override void Close(bool doCloseSound = true)
     {
@@ -62,7 +62,7 @@ public class Dialog_ModifyFlag : Window
         base.Close(doCloseSound);
     }
 
-    public static bool MouseInRect(Rect rect)
+    private static bool MouseInRect(Rect rect)
     {
         var mousePosition = Event.current.mousePosition;
         var num = mousePosition.x - rect.x;
@@ -118,9 +118,6 @@ public class Dialog_ModifyFlag : Window
                                      Vector3.forward)) * Matrix4x4.Translate(new Vector3(0f - windowRect.x - Margin,
                                      0f - windowRect.y - Margin, 0f) * 1f);
                     GUI.color = color;
-                    if (i == fiddlerIndex && assignable.flag.patternMax > 1 && lastMouseState == 1)
-                    {
-                    }
 
                     GUI.DrawTexture(
                         new Rect(
@@ -505,24 +502,6 @@ public class Dialog_ModifyFlag : Window
                                 assignable.flag.patternStack[j].customURL;
                             assignable.flag.patternStack[assignable.flag.patternMax].flagPatternDef =
                                 assignable.flag.patternStack[j].flagPatternDef;
-                            assignable.flag.patternStack[assignable.flag.patternMax].alpha =
-                                assignable.flag.patternStack[j].alpha;
-                            assignable.flag.patternStack[assignable.flag.patternMax].red =
-                                assignable.flag.patternStack[j].red;
-                            assignable.flag.patternStack[assignable.flag.patternMax].green =
-                                assignable.flag.patternStack[j].green;
-                            assignable.flag.patternStack[assignable.flag.patternMax].blue =
-                                assignable.flag.patternStack[j].blue;
-                            assignable.flag.patternStack[assignable.flag.patternMax].offsetX =
-                                assignable.flag.patternStack[j].offsetX;
-                            assignable.flag.patternStack[assignable.flag.patternMax].offsetY =
-                                assignable.flag.patternStack[j].offsetY;
-                            assignable.flag.patternStack[assignable.flag.patternMax].scaleX =
-                                assignable.flag.patternStack[j].scaleX;
-                            assignable.flag.patternStack[assignable.flag.patternMax].scaleY =
-                                assignable.flag.patternStack[j].scaleY;
-                            assignable.flag.patternStack[assignable.flag.patternMax].angle =
-                                assignable.flag.patternStack[j].angle;
                         }
                         else
                         {
@@ -530,25 +509,26 @@ public class Dialog_ModifyFlag : Window
                                 new FlagPattern(assignable.flag.patternStack[j].flagPatternDef));
                             assignable.flag.patternStack[assignable.flag.patternMax].customURL =
                                 assignable.flag.patternStack[j].customURL;
-                            assignable.flag.patternStack[assignable.flag.patternMax].alpha =
-                                assignable.flag.patternStack[j].alpha;
-                            assignable.flag.patternStack[assignable.flag.patternMax].red =
-                                assignable.flag.patternStack[j].red;
-                            assignable.flag.patternStack[assignable.flag.patternMax].green =
-                                assignable.flag.patternStack[j].green;
-                            assignable.flag.patternStack[assignable.flag.patternMax].blue =
-                                assignable.flag.patternStack[j].blue;
-                            assignable.flag.patternStack[assignable.flag.patternMax].offsetX =
-                                assignable.flag.patternStack[j].offsetX;
-                            assignable.flag.patternStack[assignable.flag.patternMax].offsetY =
-                                assignable.flag.patternStack[j].offsetY;
-                            assignable.flag.patternStack[assignable.flag.patternMax].scaleX =
-                                assignable.flag.patternStack[j].scaleX;
-                            assignable.flag.patternStack[assignable.flag.patternMax].scaleY =
-                                assignable.flag.patternStack[j].scaleY;
-                            assignable.flag.patternStack[assignable.flag.patternMax].angle =
-                                assignable.flag.patternStack[j].angle;
                         }
+
+                        assignable.flag.patternStack[assignable.flag.patternMax].alpha =
+                            assignable.flag.patternStack[j].alpha;
+                        assignable.flag.patternStack[assignable.flag.patternMax].red =
+                            assignable.flag.patternStack[j].red;
+                        assignable.flag.patternStack[assignable.flag.patternMax].green =
+                            assignable.flag.patternStack[j].green;
+                        assignable.flag.patternStack[assignable.flag.patternMax].blue =
+                            assignable.flag.patternStack[j].blue;
+                        assignable.flag.patternStack[assignable.flag.patternMax].offsetX =
+                            assignable.flag.patternStack[j].offsetX;
+                        assignable.flag.patternStack[assignable.flag.patternMax].offsetY =
+                            assignable.flag.patternStack[j].offsetY;
+                        assignable.flag.patternStack[assignable.flag.patternMax].scaleX =
+                            assignable.flag.patternStack[j].scaleX;
+                        assignable.flag.patternStack[assignable.flag.patternMax].scaleY =
+                            assignable.flag.patternStack[j].scaleY;
+                        assignable.flag.patternStack[assignable.flag.patternMax].angle =
+                            assignable.flag.patternStack[j].angle;
 
                         fiddlerIndex = assignable.flag.patternMax;
                         assignable.flag.patternMax++;
@@ -640,10 +620,7 @@ public class Dialog_ModifyFlag : Window
                 FloatMenuUtility.MakeMenu(HarmonyFlags.PatternByCategory[key], fpd => fpd.defName.Translate(),
                     fpd => delegate
                     {
-                        if (assignable.flag == null)
-                        {
-                            assignable.flag = FlagsCore.CreateFlag(assignable.flagID);
-                        }
+                        assignable.flag ??= FlagsCore.CreateFlag(assignable.flagID);
 
                         if (assignable.flag != null &&
                             assignable.flag.patternStack.Count > assignable.flag.patternMax)
@@ -705,8 +682,6 @@ public class Dialog_ModifyFlag : Window
                         assignable.flag.patternStack[l].scaleX /= 2f;
                         assignable.flag.patternStack[l].scaleY /= 2f;
                     }
-
-                    assignable.updateTexture();
                 }
                 else
                 {
@@ -718,9 +693,9 @@ public class Dialog_ModifyFlag : Window
                         assignable.flag.patternStack[m].scaleX *= 2f;
                         assignable.flag.patternStack[m].scaleY *= 2f;
                     }
-
-                    assignable.updateTexture();
                 }
+
+                assignable.updateTexture();
 
                 cantonized = !cantonized;
             }
@@ -751,12 +726,12 @@ public class Dialog_ModifyFlag : Window
         }
     }
 
-    public static void Swap<T>(IList<T> list, int indexA, int indexB)
+    private static void Swap<T>(IList<T> list, int indexA, int indexB)
     {
         (list[indexA], list[indexB]) = (list[indexB], list[indexA]);
     }
 
-    public static bool IsFullyTypedFloat(string str)
+    private static bool IsFullyTypedFloat(string str)
     {
         if (str == string.Empty)
         {
@@ -770,14 +745,6 @@ public class Dialog_ModifyFlag : Window
 
     private static bool ContainsOnlyCharacters(string str, string allowedChars)
     {
-        foreach (var character in str)
-        {
-            if (!allowedChars.Contains(character.ToString()))
-            {
-                return false;
-            }
-        }
-
-        return true;
+        return str.All(allowedChars.Contains);
     }
 }

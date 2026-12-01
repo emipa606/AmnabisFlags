@@ -6,12 +6,12 @@ namespace Amnabi;
 
 public class ThemeTag
 {
-    public double getProbability(FactionFlagTags fft)
+    public static double getProbability(FactionFlagTags fft)
     {
         return 1.0;
     }
 
-    public void generateColours(FactionFlagTags FFT)
+    public static void generateColours(FactionFlagTags FFT)
     {
         var sigma = new HashSet<Color>();
         var num = 2 + (int)(Rand.Value * 3f);

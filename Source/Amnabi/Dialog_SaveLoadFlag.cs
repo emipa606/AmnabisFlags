@@ -22,7 +22,7 @@ public class Dialog_SaveLoadFlag : Window
         absorbInputAroundWindow = true;
     }
 
-    public override Vector2 InitialSize => new Vector2(620f, 500f);
+    public override Vector2 InitialSize => new(620f, 500f);
 
     public override void DoWindowContents(Rect inRect)
     {
@@ -36,10 +36,6 @@ public class Dialog_SaveLoadFlag : Window
         try
         {
             var num = 0f;
-            if (FlagsCore.presets == null)
-            {
-                return;
-            }
 
             for (var i = 0; i < FlagsCore.presets.Count; i++)
             {
@@ -57,10 +53,7 @@ public class Dialog_SaveLoadFlag : Window
                 if (Widgets.ButtonText(rect, "Amnabi.Load".Translate(), true, false))
                 {
                     SoundDefOf.Click.PlayOneShotOnCamera();
-                    if (assignable.flag == null)
-                    {
-                        assignable.flag = FlagsCore.CreateFlag(assignable.flagID);
-                    }
+                    assignable.flag ??= FlagsCore.CreateFlag(assignable.flagID);
 
                     assignable.flag.inheritFlag(FlagsCore.presets[i], false);
                     assignable.updateTexture();

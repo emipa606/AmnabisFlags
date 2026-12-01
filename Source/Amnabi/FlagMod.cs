@@ -6,7 +6,7 @@ namespace Amnabi;
 
 public class FlagMod : Mod
 {
-    public static FlagSettings settings;
+    private static FlagSettings settings;
 
     public static string currentVersion;
 

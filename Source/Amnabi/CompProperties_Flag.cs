@@ -4,9 +4,8 @@ namespace Amnabi;
 
 public class CompProperties_Flag : CompProperties
 {
-    public readonly bool drawOnWall = false;
-
     public readonly FlagDisplayType FlagDisplayType = FlagDisplayType.Default;
+    public readonly bool drawOnWall = false;
 
     public readonly string graphicPathStick = "";
 

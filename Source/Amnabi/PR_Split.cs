@@ -4,7 +4,7 @@ namespace Amnabi;
 
 public class PR_Split : PatternRecursive
 {
-    protected int MI(int i, int depth)
+    protected static int MI(int i, int depth)
     {
         return i;
     }

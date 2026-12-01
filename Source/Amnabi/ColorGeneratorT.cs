@@ -34,7 +34,7 @@ public static class ColorGeneratorT
         return num + num2 + num3;
     }
 
-    public static Color ColorInt(int i)
+    private static Color ColorInt(int i)
     {
         var result = FlagsCore.ItoF(i);
         result.a = 1f;

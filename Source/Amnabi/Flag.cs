@@ -14,7 +14,7 @@ public class Flag : IExposable, ILoadReferenceable
 
     public FlagShape flagShape = FlagShape.Rectangle15;
 
-    public bool isRecycled;
+    private bool isRecycled;
 
     public int patternMax;
 
@@ -22,7 +22,7 @@ public class Flag : IExposable, ILoadReferenceable
 
     public int randID = Rand.Int;
 
-    public RecycleableTexture recyclableTexture;
+    private RecycleableTexture recyclableTexture;
 
     public void ExposeData()
     {

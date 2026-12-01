@@ -4,7 +4,7 @@ namespace Amnabi;
 
 public static class ToyBoxRotation
 {
-    public static Vector3 crossVector(Vector3 v1, Vector3 v2)
+    private static Vector3 crossVector(Vector3 v1, Vector3 v2)
     {
         v1 = v1.normalized;
         v2 = v2.normalized;
@@ -25,7 +25,7 @@ public static class ToyBoxRotation
         return new Vector3(num, num2, num3);
     }
 
-    public static float getVectorValue(Vector3 pos, Vector3 pole)
+    private static float getVectorValue(Vector3 pos, Vector3 pole)
     {
         return ((pole.x * pos.x) + (pole.y * pos.y) + (pole.z * pos.z)) / pole.magnitude;
     }
